@@ -1,0 +1,172 @@
+:root {
+  --paper: #fcf8f2;
+  --ink: #271b20;
+  --muted: #624f55;
+  --rose: #f1e4df;
+  --wine: #6a293c;
+  --deep: #45202c;
+  --line: #d7c6c6;
+  --white: #fffaf5;
+  --focus: #146479;
+  --danger: #ffcbc5;
+  --sans: "Segoe UI", Arial, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+  --measure: 1216px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --section: clamp(56px, 7vw, 104px);
+  --motion-fast: 160ms;
+  --motion-enter: 400ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 var(--sans); }
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3 { font-family: var(--serif); font-weight: normal; line-height: 1.05; }
+h1 { font-size: clamp(44px, 6.05vw, 90px); letter-spacing: -.055em; }
+h1 em { color: var(--wine); font-weight: inherit; }
+h2 { font-size: clamp(36px, 4.65vw, 68px); letter-spacing: -.045em; }
+h3 { font-size: clamp(24px, 2.4vw, 34px); letter-spacing: -.025em; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; }
+button, select, summary { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+[hidden] { display: none !important; }
+.wrap { width: min(calc(100% - var(--gutter) * 2), var(--measure)); margin-inline: auto; }
+.section { padding-block: var(--section); }
+.icon { width: 1.15em; height: 1.15em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; top: 8px; left: 8px; translate: 0 -160%; background: var(--white); z-index: 1; padding: 8px 16px; }
+.skip:focus { translate: 0; }
+
+.site-header { border-bottom: 1px solid var(--line); }
+.header-inner, .footer-inner { min-height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.brand { display: inline-flex; gap: 11px; align-items: center; text-decoration: none; white-space: nowrap; font: bold 22px/1 var(--serif); }
+.brand span { display: grid; place-items: center; width: 38px; height: 38px; background: var(--wine); color: var(--white); border-radius: 50%; font: italic 19px/1 var(--serif); }
+nav { display: flex; align-items: center; gap: clamp(12px, 3vw, 42px); }
+nav a { display: inline-grid; place-items: center; min-height: 44px; text-decoration: none; color: var(--muted); }
+nav a:hover, .text-link:hover, .lesson a:hover { color: var(--wine); text-decoration: underline; text-underline-offset: 5px; }
+.button { display: inline-flex; justify-content: center; align-items: center; min-height: 50px; gap: 14px; padding: 10px 20px; border: 1px solid transparent; border-radius: 4px; background: var(--wine); color: var(--white); text-align: center; text-decoration: none; font-weight: 650; transition: background-color 140ms, color 140ms; }
+.button:hover { background: var(--deep); }
+.button:active { translate: 0 1px; }
+.button .icon, .text-link .icon, .lesson a .icon { transition: translate var(--motion-fast) ease; }
+.button:hover .icon, .lesson a:hover .icon { translate: 2px -2px; }
+.text-link:hover .icon { translate: 0 2px; }
+.button-outline { min-height: 44px; border-color: var(--wine); background: transparent; color: var(--wine); }
+.button-outline:hover { color: var(--white); }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: clamp(28px, 4.8vw, 72px); padding-block: clamp(42px, 5vw, 76px); }
+.eyebrow { font-size: .79rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+.hero-label { display: flex; align-items: center; gap: 12px; color: var(--wine); margin-bottom: 24px; }
+.hero-label::before { content: ""; height: 1px; width: 34px; background: currentColor; flex-shrink: 0; }
+.hero-intro { margin-top: 24px; max-width: 39ch; color: var(--muted); font-size: clamp(16px, 1.45vw, 21px); }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 32px; }
+.text-link { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; text-underline-offset: 5px; font-size: .94rem; font-weight: 600; }
+.portrait { position: relative; background: var(--rose); }
+.portrait::before { content: ""; position: absolute; pointer-events: none; inset: -10px -10px auto auto; width: 36%; height: 31%; border-top: 1px solid #b78f95; border-right: 1px solid #b78f95; }
+.portrait img { display: block; width: 100%; aspect-ratio: 1.03; height: auto; object-fit: cover; object-position: center 43%; }
+.portrait figcaption { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2px 12px; padding: 13px 18px; font-size: .9rem; color: var(--muted); }
+.portrait strong { font-family: var(--serif); color: var(--ink); font-size: 1.1rem; }
+.portrait-format { display: inline-flex; align-items: center; gap: 6px; }
+.portrait-format .icon { color: var(--wine); }
+
+.about { background: var(--rose); }
+.about-inner, .booking-inner { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 7vw, 104px); }
+.about-copy { max-width: 56ch; color: var(--muted); font-size: 1.12rem; }
+.about-copy p + p { margin-top: 16px; }
+.lesson-list { margin-top: 32px; border-top: 1px solid var(--line); }
+.lesson { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto; align-items: center; gap: 24px; padding-block: 22px; border-bottom: 1px solid var(--line); }
+.lesson h3 { display: flex; align-items: center; gap: 12px; }
+.lesson h3 .icon { color: var(--wine); }
+.lesson p { max-width: 51ch; color: var(--muted); }
+.lesson a { display: inline-flex; min-height: 44px; align-items: center; gap: 12px; color: var(--wine); font-weight: 650; text-underline-offset: 5px; }
+
+.booking { background: var(--deep); color: var(--white); --focus: #a9e3ea; }
+.booking-inner { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+.booking-copy p { margin-top: 20px; max-width: 33ch; color: #f2dfdf; font-size: 1.13rem; }
+.booking-copy .booking-note { margin-top: 30px; border-left: 1px solid #d59bab; padding-left: 16px; font-size: .94rem; }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.form-hint { color: #f2dfdf; font-size: .9rem; margin-bottom: 14px; }
+.field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px 16px; }
+.full { grid-column: 1 / -1; }
+.field label { display: block; margin-bottom: 5px; font-size: .93rem; font-weight: 630; }
+.field input, .field select, .field textarea { display: block; background: var(--white); color: var(--ink); width: 100%; min-height: 46px; border: 2px solid transparent; border-radius: 4px; padding: 8px 10px; }
+.field textarea { resize: vertical; }
+.optional { color: #f2dfdf; font-weight: normal; }
+.field [aria-invalid="true"] { border-color: #b42c44; }
+.consent { margin-block: 14px 18px; }
+.consent label { display: flex; gap: 10px; min-height: 44px; align-items: center; font-size: .91rem; cursor: pointer; }
+.consent input { flex: 0 0 19px; width: 19px; height: 19px; margin: 0; accent-color: var(--wine); }
+.error { display: block; margin-top: 4px; font-size: .87rem; color: var(--danger); }
+.button-light { background: #f4e3df; color: var(--deep); }
+.button-light:hover { background: var(--white); }
+.submit-spinner, #booking-fields[aria-busy="true"] .submit-arrow { display: none; }
+#booking-fields[aria-busy="true"] .submit-spinner { display: block; }
+.submit-label { min-inline-size: 9.5em; }
+fieldset:disabled .button, .button:disabled { opacity: .73; cursor: not-allowed; }
+.status { min-height: 1.6em; margin-top: 12px; font-size: .94rem; }
+.status[data-state="error"] { color: var(--danger); }
+.status[data-state="success"] { color: #d9ffdf; }
+
+.faq { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 24px 60px; }
+.questions { border-top: 1px solid var(--line); }
+details { border-bottom: 1px solid var(--line); }
+summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 14px; font-weight: 650; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary .icon { color: var(--wine); transition: rotate var(--motion-fast) ease; }
+details[open] summary .icon { rotate: 45deg; }
+details p { padding-bottom: 16px; max-width: 58ch; color: var(--muted); }
+footer { background: var(--rose); }
+.footer-inner { min-height: 88px; }
+.footer-inner p { color: var(--muted); font-size: .9rem; }
+
+@media (max-width: 850px) {
+  .booking-inner { gap: 28px; }
+  .hero { gap: 24px; }
+  .hero-actions { gap: 4px 16px; }
+}
+
+@media (max-width: 680px) {
+  .header-inner { min-height: auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; padding-top: 12px; }
+  .header-cta { padding-inline: 9px; gap: 5px; font-size: .88rem; }
+  .brand { gap: 7px; font-size: 19px; }
+  .brand span { width: 32px; height: 32px; }
+  nav { grid-row: 2; grid-column: 1 / -1; gap: 24px; font-size: .94rem; }
+  .hero, .about-inner, .booking-inner, .faq { grid-template-columns: 1fr; }
+  .hero { padding-block: 32px 42px; }
+  .hero-label { margin-bottom: 16px; }
+  .hero-intro { margin-top: 16px; }
+  .hero-actions { margin-top: 20px; }
+  .hero-actions .button { padding-inline: 14px; }
+  .portrait img { aspect-ratio: 1.18; object-position: center 38%; }
+  .lesson { grid-template-columns: 1fr; gap: 8px; padding-block: 16px; }
+  .lesson a { justify-self: start; }
+  .booking-copy .booking-note { margin-top: 16px; }
+}
+
+@media (max-width: 470px) {
+  .field-grid { grid-template-columns: 1fr; }
+  .portrait::before { inset: -6px -6px auto auto; }
+  .footer-inner { flex-direction: column; align-items: flex-start; justify-content: center; padding-block: 18px; gap: 8px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy { animation: enter var(--motion-enter) ease-out both; }
+  details[open] p, .status[data-state="success"] { animation: enter 210ms ease-out both; }
+  .submit-spinner { animation: spin 900ms linear infinite; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .button, .icon, summary .icon { transition: none; }
+  .button:hover .icon, .text-link:hover .icon, .lesson a:hover .icon { translate: none; }
+}
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+  to { rotate: 360deg; }
+}
